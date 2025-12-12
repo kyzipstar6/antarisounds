@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free online screen recorder & Audio-Video editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0a05;
+      --bg-2: #16140f;
+      --card: #14120c;
+      --accent: #f2c200;
+      --accent-2: #ffeb82;
+      --text: #f7f3da;
+      --muted: #c9bd7a;
+      --border: rgba(242, 194, 0, 0.35);
+      --radius: 18px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 238, 150, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(60% 50% at 15% 20%, rgba(242, 194, 0, 0.08), transparent),
+                  radial-gradient(50% 40% at 80% 10%, rgba(255, 238, 150, 0.12), transparent),
+                  radial-gradient(55% 45% at 70% 70%, rgba(242, 194, 0, 0.08), transparent),
+                  var(--bg);
+    }
+
+    header {
+      padding: 36px clamp(18px, 2vw, 42px);
+    }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 32px);
+      background: linear-gradient(145deg, rgba(20, 18, 12, 0.94), rgba(12, 11, 8, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -0.01em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(242, 194, 0, 0.12);
+      color: var(--accent-2);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .hero p {
+      margin: 8px 0 16px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 640px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: 14px;
+      padding: 12px 16px;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffd54f, #f2c200);
+      color: #0e0b05;
+      box-shadow: 0 14px 30px rgba(242, 194, 0, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(242, 194, 0, 0.12);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      background: rgba(242, 194, 0, 0.18);
+    }
+
+    .cards {
+      max-width: 1080px;
+      margin: 24px auto 40px;
+      padding: 0 clamp(18px, 2vw, 32px);
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(40% 40% at 90% 0%, rgba(242, 194, 0, 0.18), transparent);
+      opacity: 0.7;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(242, 194, 0, 0.12);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--accent-2);
+      width: fit-content;
+    }
+
+    h3 { margin: 4px 0; }
+    label { font-weight: 600; font-size: 14px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      background: #0f0d07;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border 120ms ease, box-shadow 120ms ease;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(242, 194, 0, 0.18);
+    }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row .col { flex: 1; min-width: 180px; }
+
+    .preview {
+      background: #0e0c08;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+      position: relative;
+    }
+
+    video {
+      max-width: 100%;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto 42px;
+      padding: 0 clamp(18px, 2vw, 32px);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    footer strong { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <div class="pill">🚀 Ad-free · Runs in your browser</div>
+        <h1>Nightlight Recorder</h1>
+        <p>Capture your screen (optionally with mic) and download instantly. Just a clean yellow/night canvas for people who love to explore the open web.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="startRecord">Start Recording</button>
+          <button class="btn btn-ghost" id="stopRecord" disabled>Stop & Save</button>
+          <span class="status" id="statusText">Idle · ready to record</span>
+        </div>
+        <div class="pill-row" style="margin-top:10px;">
+          <label class="tag"><input type="checkbox" id="micToggle" checked style="width:auto; margin:0;"> Mic</label>
+          <label class="tag"><input type="checkbox" id="systemToggle" checked style="width:auto; margin:0;"> System audio</label>
+          <label class="tag"><input type="checkbox" id="countdownToggle" style="width:auto; margin:0;"> 3s countdown</label>
+        </div>
+      </div>
+      <div class="preview">
+        <video id="playback" controls muted></video>
+        <div id="dropHelper" class="status" style="position:absolute; text-align:center;">Hit “Start Recording” to begin — file will appear here.</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card">
+        <div class="tag">🖥️ Screen recorder</div>
+        <h3>How it works</h3>
+        <ol class="status" style="padding-left:18px; margin:0;">S
+          <li>Pick your tab/window/screen when prompted.</li>
+          <li>Record; stop when you’re done.</li>
+          <li>We stitch to a .webm in-browser and let you download. Nothing uploads.</li>
+        </ol>
+        <p class="status">Tip: On some browsers, enabling both mic and system audio may ask for two permissions.</p>
+      </div>
+
+      <div class="card">
+        <div class="tag">✂️ Quick split helper</div>
+        <h3>Generate a local split command</h3>
+        <div class="row">
+          <div class="col">
+            <label for="splitFile">Source file name</label>
+            <input id="splitFile" placeholder="example.mp4">
+          </div>
+          <div class="col">
+            <label for="splitStart">Start (hh:mm:ss or seconds)</label>
+            <input id="splitStart" placeholder="00:00:05">
+          </div>
+          <div class="col">
+            <label for="splitDur">Duration (hh:mm:ss or seconds)</label>
+            <input id="splitDur" placeholder="00:00:20">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="buildSplit">Build command</button>
+        <textarea id="splitCmd" rows="3" readonly placeholder="ffmpeg command will show here"></textarea>
+        <p class="status">Run the command locally (keeps your media offline). Adjust the output name if you want multiple parts.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Private by design:</strong> all recording and command crafting happens in your browser — we never send data to a server. Built for late-night creators who don’t want banners or pop-ups.</p>
+  </footer>
+
+  <script>
+    const startBtn = document.getElementById("startRecord");
+    const stopBtn = document.getElementById("stopRecord");
+    const playback = document.getElementById("playback");
+    const statusText = document.getElementById("statusText");
+    const dropHelper = document.getElementById("dropHelper");
+    const micToggle = document.getElementById("micToggle");
+    const systemToggle = document.getElementById("systemToggle");
+    const countdownToggle = document.getElementById("countdownToggle");
+
+    let recorder;
+    let chunks = [];
+    let activeStream;
+
+    const updateStatus = (text) => statusText.textContent = text;
+
+    const stopTracks = (stream) => {
+      if (!stream) return;
+      stream.getTracks().forEach(t => t.stop());
+    };
+
+    async function getCombinedStream() {
+      const withSystemAudio = systemToggle.checked;
+      const display = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: { ideal: 30 } },
+        audio: withSystemAudio
+      });
+
+      if (!micToggle.checked) {
+        return display;
+      }
+
+      const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const tracks = [
+        ...display.getVideoTracks(),
+        ...display.getAudioTracks(),
+        ...mic.getAudioTracks()
+      ];
+      // Keep a reference so we can stop both on teardown.
+      display.__extraMic = mic;
+      return new MediaStream(tracks);
+    }
+
+    function downloadBlob(blob) {
+      const url = URL.createObjectURL(blob);
+      playback.src = url;
+      playback.muted = false;
+      dropHelper.style.display = "none";
+      const a = document.createElement("a");
+      a.href = url;
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+      a.download = `screen-recording-${stamp}.webm`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    async function startRecording() {
+      try {
+        if (countdownToggle.checked) {
+          updateStatus("Starting in 3…");
+          await new Promise(res => setTimeout(res, 1000));
+          updateStatus("Starting in 2…");
+          await new Promise(res => setTimeout(res, 1000));
+          updateStatus("Starting in 1…");
+          await new Promise(res => setTimeout(res, 700));
+        }
+
+        chunks = [];
+        activeStream = await getCombinedStream();
+        recorder = new MediaRecorder(activeStream, { mimeType: "video/webm;codecs=vp9,opus" });
+
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          downloadBlob(blob);
+          stopTracks(activeStream);
+          if (activeStream && activeStream.__extraMic) stopTracks(activeStream.__extraMic);
+          updateStatus("Recording complete · saved");
+          startBtn.disabled = false;
+          stopBtn.disabled = true;
+        };
+
+        recorder.start();
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        updateStatus("Recording… sharing the chosen screen");
+      } catch (err) {
+        console.error(err);
+        updateStatus("Permission denied or recorder not available.");
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+      }
+    }
+
+    function stopRecording() {
+      if (recorder && recorder.state !== "inactive") {
+        recorder.stop();
+        updateStatus("Finishing up…");
+      } else {
+        updateStatus("Nothing to stop.");
+      }
+    }
+
+    startBtn.addEventListener("click", startRecording);
+    stopBtn.addEventListener("click", stopRecording);
+
+    // Split helper
+    const splitFile = document.getElementById("splitFile");
+    const splitStart = document.getElementById("splitStart");
+    const splitDur = document.getElementById("splitDur");
+    const splitCmd = document.getElementById("splitCmd");
+    const buildSplit = document.getElementById("buildSplit");
+
+    buildSplit.addEventListener("click", () => {
+      const file = splitFile.value.trim() || "input.mp4";
+      const start = splitStart.value.trim() || "00:00:00";
+      const dur = splitDur.value.trim() || "00:00:10";
+      const base = file.replace(/\.[^/.]+$/, "") || "clip";
+      const ext = file.includes(".") ? file.substring(file.lastIndexOf(".")) : ".mp4";
+      const out = `${base}_part1${ext}`;
+      splitCmd.value = `ffmpeg -ss ${start} -i "${file}" -t ${dur} -c copy "${out}"`;
+    });
+  </script>
+</body>
+</html>

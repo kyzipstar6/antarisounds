@@ -1,0 +1,2 @@
+cd C:\Users\Public\Documents\java && javac --module-path "dataplotter/lib/javafx-sdk-23.0.2/lib" --add-modules  javafx.controls,javafx.fxml,javafx.graphics,javafx.base,javafx.swing,javafx.media -d videoeditor/out/com/antaris/app/ videoeditor/src/com/antaris/app/*.java && java --module-path dataplotter/lib/javafx-sdk-23.0.2/lib --add-modules javafx.controls,javafx.fxml,javafx.graphics,javafx.base,javafx.swing,javafx.media -cp ".;videoeditor/out/com/antaris/app/" com.antaris.app.Main
+cmd/k
